@@ -39,6 +39,7 @@ jobs:
             mkdir -p dist
             cp /tmp/opnsense-plugins/devel/myplugin/work/pkg/*.pkg dist/
 
+
       - name: Upload built package artifact
         uses: actions/upload-artifact@v4
         with:
