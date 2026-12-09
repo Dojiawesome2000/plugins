@@ -21,24 +21,25 @@ jobs:
           prepare: |
             pkg install -y git
           run: |
+            cd "$GITHUB_WORKSPACE"
             set -e
+            
             # 1. Clone official OPNsense plugins repo for Mk/plugins.mk
-            git clone --depth 1 https://github.com /tmp/opnsense-plugins
-
+            git clone --depth 1 https://github.com/tmp/opnsense-plugins
+            
             # 2. Place your plugin into a category directory (e.g., devel/)
             mkdir -p /tmp/opnsense-plugins/devel/myplugin
             cp -R Makefile src /tmp/opnsense-plugins/devel/myplugin/
-
+            
             # 3. Clean any Python bytecode caches so they don't pollute the plist
             find /tmp/opnsense-plugins/devel/myplugin -name '__pycache__' -exec rm -rf {} +
-
+            
             # 4. Build the .pkg file
             make -C /tmp/opnsense-plugins/devel/myplugin package
-
+            
             # 5. Copy the generated package back to the workspace
             mkdir -p dist
             cp /tmp/opnsense-plugins/devel/myplugin/work/pkg/*.pkg dist/
-
 
       - name: Upload built package artifact
         uses: actions/upload-artifact@v4
